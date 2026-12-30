@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SportGear</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Segoe UI', Arial, sans-serif; background: #101b4d; color: white; }
+
+nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 18px 6%; }
+nav b { font-size: 28px; font-style: italic; color: #d7ff3f; }
+nav a { color: white; text-decoration: none; margin-left: 18px; font-weight: bold; }
+nav a:hover { color: #d7ff3f; }
+
+header { padding: 80px 6% 110px;
+  background: repeating-linear-gradient(165deg, #ff5a36 0 60px, #ffffff 60px 64px);
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%); }
+h1 { font-size: 64px; font-style: italic; font-weight: 900; line-height: 1.05;
+  text-shadow: 5px 5px 0 #101b4d; }
+header p { font-size: 22px; font-weight: bold; margin: 16px 0 26px; }
+.btn { display: inline-block; background: #d7ff3f; color: #101b4d; padding: 14px 36px;
+  border-radius: 40px; font-weight: bold; text-decoration: none; box-shadow: 0 6px 0 #101b4d; }
+.btn:hover { background: white; transform: translateY(3px); box-shadow: 0 3px 0 #101b4d; }
+
+section { padding: 40px 6% 60px; }
+h2 { font-size: 34px; font-style: italic; margin-bottom: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; }
+.card { padding: 32px 16px; text-align: center; border-radius: 20px; font-size: 20px;
+  font-weight: bold; color: #101b4d; transition: 0.25s; }
+.card span { display: block; font-size: 64px; margin-bottom: 10px; }
+.card:hover { transform: translateY(-10px) rotate(-2deg); box-shadow: 0 14px 0 rgba(0,0,0,0.35); }
+.c1 { background: #d7ff3f; }
+.c2 { background: #5ce1e6; }
+.c3 { background: #ffb400; }
+.c4 { background: #ff8fc7; }
+
+footer { text-align: center; padding: 22px; background: #ff5a36; font-weight: bold; }
+</style>
+</head>
+<body>
+<nav>
+  <b>SportGear</b>
+  <div>
+    <a href="#">Home</a>
+    <a href="#categories">Products</a>
+    <a href="#">Cart (0)</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Ramva mate<br>taiyar?</h1>
+  <p>Sports ane fitness no samaan</p>
+  <a class="btn" href="#categories">Shop Now</a>
+</header>
+
+<section id="categories">
+  <h2>Categories</h2>
+  <div class="grid">
+    <div class="card c1"><span>👟</span>Footwear</div>
+    <div class="card c2"><span>👕</span>Apparel</div>
+    <div class="card c3"><span>🏋️</span>Gym Equipment</div>
+    <div class="card c4"><span>🏏</span>Team Sports</div>
+  </div>
+</section>
+
+
+<input placeholder="Search..." oninput="search(this.value)">
+<button class="btn" onclick="clearCart()">Clear Cart</button>
+
+<section class="grid">
+  <div class="card c1">👟 Shoes ₹1499<br><button class="btn" onclick="add(1499)">Add to Cart</button></div>
+  <div class="card c2">👕 Jersey ₹599<br><button class="btn" onclick="add(599)">Add to Cart</button></div>
+  <div class="card c3">🏋️ Dumbbell ₹999<br><button class="btn" onclick="add(999)">Add to Cart</button></div>
+<div class="card c4">🏏 Bat ₹1299<br><button class="btn" onclick="add(1299)">Add to Cart</button></div>
+</section>
+<h2 id="total">Total: ₹0</h2>
+ 
+<form onsubmit="order(event)">
+  <h2>Checkout</h2>
+  <input id="cname" placeholder="Naam" required>
+  <input placeholder="Mobile (10 digit)" pattern="[0-9]{10}" required>
+  <input placeholder="Address" required>
+  <select><option>Cash on Delivery</option><option>UPI</option></select>
+  <button class="btn">Place Order</button>
+</form>
+<h2 id="msg"></h2>
+
+<script>
+let count = Number(localStorage.count || 0);
+let total = Number(localStorage.total || 0);
+function show() {
+  document.getElementById("total").innerText = "Total: ₹" + total;
+  document.querySelectorAll("nav a")[2].innerText = "Cart (" + count + ")";
+  localStorage.count = count;
+  localStorage.total = total;
+}
+function add(price) { count++; total += price; show(); }
+function clearCart() { count = 0; total = 0; show(); }
+function search(text) {
+  document.querySelectorAll("button[onclick^='add']").forEach(b => {
+    let ok = b.parentElement.innerText.toLowerCase().includes(text.toLowerCase());
+    b.parentElement.style.display = ok ? "" : "none";
+  });
+}
+
+function order(e) {
+  e.preventDefault();
+  let msg = document.getElementById("msg");
+  if (count == 0) { msg.innerText = "Cart khali chhe!"; return; }
+  msg.innerText = "Thank you " + document.getElementById("cname").value + "! Order ₹" + total + " no thai gayo.";
+  clearCart();
+  e.target.reset();
+}
+
+input, select { padding: 14px; margin: 8px; border: 0;
+  border-radius: 10px; font-size: 16px; }
+form, h2, #msg { padding: 0 6%; }
+
+show();
+</script>
+<footer>SportGear project</footer>
+
+
+</body>
+</html>
